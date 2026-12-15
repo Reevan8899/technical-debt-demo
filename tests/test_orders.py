@@ -1,9 +1,9 @@
-"""Characterize the calculation and document the tuple mismatch."""
-from types import SimpleNamespace
+"""Проверка расчёта на исходных примерах и граничных значениях."""
 
 import pytest
 
-from app.orders import O, p
+from app.orders import O
+from app.orders import calculate_order_total
 
 
 @pytest.mark.parametrize("price,qty,customer,shipping,expected", [
@@ -16,13 +16,11 @@ from app.orders import O, p
     (50, -1, "UNKNOWN", "pickup", 0),
 ])
 def test_totals(price, qty, customer, shipping, expected):
-    order = O()
-    order.items.append(SimpleNamespace(price=price, qty=qty))
-    assert p(order, customer, shipping) == pytest.approx(expected)
+    total = calculate_order_total([(price, qty)], customer, shipping)
+    assert total == pytest.approx(expected)
 
 
-@pytest.mark.xfail(strict=True, raises=AttributeError, reason="O.add stores tuples")
 def test_total_after_add():
     order = O()
     order.add(50, 1)
-    assert p(order, "VIP", "economy") == pytest.approx(92.5)
+    assert calculate_order_total(order.items, "VIP", "economy") == pytest.approx(92.5)
