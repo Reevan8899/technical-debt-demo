@@ -1,32 +1,33 @@
 import datetime
+from app import pricing
 
 def p(o, c, s):
     t = 0
     for i in o.items:
         if i.qty > 0:
-            if i.price > 100:
-                t = t + i.price * i.qty * 0.9
+            if i.price > pricing.PRICE_THRESHOLD:
+                t = t + i.price * i.qty * (1 - pricing.DISCOUNT_FOR_EXPENSIVE_ITEM)
             else:
                 t = t + i.price * i.qty
     if c == 'VIP':
-        t = t * 0.85
+        t = t * (1 - pricing.VIP_DISCOUNT)
     elif c == 'GOLD':
-        t = t * 0.92
+        t = t * (1 - pricing.GOLD_DISCOUNT)
     elif c == 'SILVER':
-        t = t * 0.97
+        t = t * (1 - pricing.SILVER_DISCOUNT)
     if s == 'express':
-        t = t + 250
+        t = t + pricing.SHIPPING_EXPRESS
     elif s == 'standard':
-        t = t + 100
+        t = t + pricing.SHIPPING_STANDARD
     elif s == 'economy':
-        t = t + 50
-    if t > 10000:
+        t = t + pricing.SHIPPING_ECONOMY
+    if t > pricing.BIG_ORDER_THRESHOLD:
         if c == 'VIP':
-            t = t - 500
+            t = t - pricing.BIG_ORDER_VIP_BONUS
         elif c == 'GOLD':
-            t = t - 300
+            t = t - pricing.BIG_ORDER_GOLD_BONUS
         else:
-            t = t - 100
+            t = t - pricing.BIG_ORDER_REGULAR_BONUS
     if t < 0:
         t = 0
     return t
@@ -35,29 +36,29 @@ def p2(o, c, s):
     t = 0
     for i in o.items:
         if i.qty > 0:
-            if i.price > 100:
-                t = t + i.price * i.qty * 0.9
+            if i.price > pricing.PRICE_THRESHOLD:
+                t = t + i.price * i.qty * (1 - pricing.DISCOUNT_FOR_EXPENSIVE_ITEM)
             else:
                 t = t + i.price * i.qty
     if c == 'VIP':
-        t = t * 0.85
+        t = t * (1 - pricing.VIP_DISCOUNT)
     elif c == 'GOLD':
-        t = t * 0.92
+        t = t * (1 - pricing.GOLD_DISCOUNT)
     elif c == 'SILVER':
-        t = t * 0.97
+        t = t * (1 - pricing.SILVER_DISCOUNT)
     if s == 'express':
-        t = t + 250
+        t = t + pricing.SHIPPING_EXPRESS
     elif s == 'standard':
-        t = t + 100
+        t = t + pricing.SHIPPING_STANDARD
     elif s == 'economy':
-        t = t + 50
-    if t > 10000:
+        t = t + pricing.SHIPPING_ECONOMY
+    if t > pricing.BIG_ORDER_THRESHOLD:
         if c == 'VIP':
-            t = t - 500
+            t = t - pricing.BIG_ORDER_VIP_BONUS
         elif c == 'GOLD':
-            t = t - 300
+            t = t - pricing.BIG_ORDER_GOLD_BONUS
         else:
-            t = t - 100
+            t = t - pricing.BIG_ORDER_REGULAR_BONUS
     if t < 0:
         t = 0
     return t
