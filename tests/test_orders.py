@@ -1,9 +1,9 @@
-"""Characterize the duplicated calculation and document the tuple mismatch."""
+"""Characterize the calculation and document the tuple mismatch."""
 from types import SimpleNamespace
 
 import pytest
 
-from app.orders import O, p, p2
+from app.orders import O, p
 
 
 @pytest.mark.parametrize("price,qty,customer,shipping,expected", [
@@ -18,8 +18,7 @@ from app.orders import O, p, p2
 def test_totals(price, qty, customer, shipping, expected):
     order = O()
     order.items.append(SimpleNamespace(price=price, qty=qty))
-    for calculate in (p, p2):
-        assert calculate(order, customer, shipping) == pytest.approx(expected)
+    assert p(order, customer, shipping) == pytest.approx(expected)
 
 
 @pytest.mark.xfail(strict=True, raises=AttributeError, reason="O.add stores tuples")
