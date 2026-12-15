@@ -1,0 +1,8 @@
+[cosmic-ray]
+module-path = "app"
+timeout = 20.0
+excluded-modules = []
+test-command = "python -B -m pytest -q -x -p no:cacheprovider tests"
+
+[cosmic-ray.distributor]
+name = "local"
