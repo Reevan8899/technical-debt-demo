@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.orders import O
+from app.models import Order
 from app.orders import calculate_order_total
 
 
@@ -21,6 +21,6 @@ def test_totals(price, qty, customer, shipping, expected):
 
 
 def test_total_after_add():
-    order = O()
+    order = Order("AZ-15")
     order.add(50, 1)
     assert calculate_order_total(order.items, "VIP", "economy") == pytest.approx(92.5)

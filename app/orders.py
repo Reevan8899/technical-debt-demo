@@ -3,22 +3,22 @@
 from collections.abc import Iterable
 
 from app import pricing
-import datetime
+from app.models import CustomerType, ShippingType
 
 Items = Iterable[tuple[float, int]]
 _DISCOUNTS = {
-    "VIP": pricing.VIP_DISCOUNT,
-    "GOLD": pricing.GOLD_DISCOUNT,
-    "SILVER": pricing.SILVER_DISCOUNT,
+    CustomerType.VIP: pricing.VIP_DISCOUNT,
+    CustomerType.GOLD: pricing.GOLD_DISCOUNT,
+    CustomerType.SILVER: pricing.SILVER_DISCOUNT,
 }
 _RATES = {
-    "express": pricing.SHIPPING_EXPRESS,
-    "standard": pricing.SHIPPING_STANDARD,
-    "economy": pricing.SHIPPING_ECONOMY,
+    ShippingType.EXPRESS: pricing.SHIPPING_EXPRESS,
+    ShippingType.STANDARD: pricing.SHIPPING_STANDARD,
+    ShippingType.ECONOMY: pricing.SHIPPING_ECONOMY,
 }
 _BONUSES = {
-    "VIP": pricing.BIG_ORDER_VIP_BONUS,
-    "GOLD": pricing.BIG_ORDER_GOLD_BONUS,
+    CustomerType.VIP: pricing.BIG_ORDER_VIP_BONUS,
+    CustomerType.GOLD: pricing.BIG_ORDER_GOLD_BONUS,
 }
 
 
@@ -58,22 +58,3 @@ def calculate_order_total(items: Items, customer_type: str, shipping_type: str) 
     discounted = apply_customer_discount(subtotal, customer_type)
     delivered = add_shipping_cost(discounted, shipping_type)
     return max(0.0, apply_big_order_bonus(delivered, customer_type))
-
-
-def send(o):
-    try:
-        # TODO: реализовать отправку email
-        pass
-    except:
-        pass
-    x = datetime.datetime.now()
-    print(x)
-    print("sent")
-
-class O:
-    def __init__(self):
-        self.items = []
-        self.customer = ''
-        self.status = 'new'
-    def add(self, p, q):
-        self.items.append((p, q))
