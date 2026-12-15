@@ -58,3 +58,13 @@ def calculate_order_total(items: Items, customer_type: str, shipping_type: str) 
     discounted = apply_customer_discount(subtotal, customer_type)
     delivered = add_shipping_cost(discounted, shipping_type)
     return max(0.0, apply_big_order_bonus(delivered, customer_type))
+
+
+def x(a,b,c,d,e,f,g):
+    if a>1:
+        if b>2:
+            if c>3:
+                if d>4:
+                    if e>5:
+                        return 999
+    return 0
